@@ -5,8 +5,8 @@
  *
  *  @class   PCAL9554
  *  @author  Akifumi (Tedd) OKANO, NXP Semiconductors
- *  @version 0.5
- *  @date    07-Mar-2015
+ *  @version 0.6
+ *  @date    19-Mar-2015
  *
  *  Released under the Apache 2 license
  *
@@ -31,9 +31,12 @@
  *  
  *  PCAL9554 library's basic IO operation is compatible to PCA9554, PCA9538.
  *  This library can be used for those GPIO expander chips also.
+ *  Next sample code shows operation based on low-level-API (operated by just device instane)
  *  
  *  Example:
  *  @code
+ *  //  GPIO-expander operation sample using a device instance
+ *  
  *  #include    "mbed.h"
  *  #include    "PCAL9555.h"
  *
@@ -57,6 +60,8 @@
  *  The GpioDigital* and GpioBus* APIs can be used as next sample code.
  *
  *  @code
+ *  //  GPIO-expander operation sample using high-level-API
+ *
  *  #include    "mbed.h"
  *  #include    "PCAL9554.h"
  *
@@ -81,44 +86,51 @@
  */
 class PCAL9554 : public PCAL955x
 {
-#if DOXYGEN_ONLY
-    //* GPIO-Expander pin names */
-    typedef enum {
-        X0_0,           /**< P0_0 pin                                   */
-        X0_1,           /**< P0_1 pin                                   */
-        X0_2,           /**< P0_2 pin                                   */
-        X0_3,           /**< P0_3 pin                                   */
-        X0_4,           /**< P0_4 pin                                   */
-        X0_5,           /**< P0_5 pin                                   */
-        X0_6,           /**< P0_6 pin                                   */
-        X0_7,           /**< P0_7 pin                                   */
-        X0  = X0_0,     /**< P0_0 pin                                   */
-        X1  = X0_1,     /**< P0_1 pin                                   */
-        X2  = X0_2,     /**< P0_2 pin                                   */
-        X3  = X0_3,     /**< P0_3 pin                                   */
-        X4  = X0_4,     /**< P0_4 pin                                   */
-        X5  = X0_5,     /**< P0_5 pin                                   */
-        X6  = X0_6,     /**< P0_6 pin                                   */
-        X7  = X0_7,     /**< P0_7 pin                                   */
-        X_NC = ~0x0L    /**< for when the pin is left no-connection     */
-    } GpioPinName;
-#endif
+
 public:
     /** Name of the PCAL9554 registers */
     enum command_reg {
-        InputPort               = 0x00,
-        OutoutPort,
-        PolarityInversionPort,
-        ConfigurationPort,
-        OutputDriveStrength0    = 0x40,
-        OutputDriveStrength1,
-        InputLatch,
-        PullUpPullDowmEnable,
-        PullUpPullDowmSelection,
-        InterruptMask,
-        InterruptStatus,
-        OutputPortConfiguration = 0x4F,
+        InputPort               = 0x00, /**< InputPort register                 */
+        OutoutPort,                     /**< OutoutPort register                */
+        PolarityInversionPort,          /**< PolarityInversionPort register     */
+        ConfigurationPort,              /**< ConfigurationPort register         */
+        OutputDriveStrength0    = 0x40, /**< OutputDriveStrength0 register      */
+        OutputDriveStrength1,           /**< OutputDriveStrength1 register      */
+        InputLatch,                     /**< InputLatch register                */
+        PullUpPullDowmEnable,           /**< PullUpPullDowmEnable register      */
+        PullUpPullDowmSelection,        /**< PullUpPullDowmSelection register   */
+        InterruptMask,                  /**< InterruptMask register             */
+        InterruptStatus,                /**< InterruptStatus register           */
+        OutputPortConfiguration = 0x4F, /**< OutputPortConfiguration register   */
     };
+
+#if DOXYGEN_ONLY
+    /** GPIO-Expander pin names
+     *    for when the high-level APIs 
+     *    (GpioDigitalOut, GpioDigitalInOut, GpioDigitalIn, 
+     *    GpioBusOut, GpioBusInOut are GpioBusIn) are used
+     */
+    typedef enum {
+        X0_0,           /**< P0_0 pin */
+        X0_1,           /**< P0_1 pin */
+        X0_2,           /**< P0_2 pin */
+        X0_3,           /**< P0_3 pin */
+        X0_4,           /**< P0_4 pin */
+        X0_5,           /**< P0_5 pin */
+        X0_6,           /**< P0_6 pin */
+        X0_7,           /**< P0_7 pin */
+        X0  = X0_0,     /**< P0_0 pin */
+        X1  = X0_1,     /**< P0_1 pin */
+        X2  = X0_2,     /**< P0_2 pin */
+        X3  = X0_3,     /**< P0_3 pin */
+        X4  = X0_4,     /**< P0_4 pin */
+        X5  = X0_5,     /**< P0_5 pin */
+        X6  = X0_6,     /**< P0_6 pin */
+        X7  = X0_7,     /**< P0_7 pin */
+
+        X_NC = ~0x0L    /**< for when the pin is left no-connection */
+    } GpioPinName;
+#endif
 
     /** Create a PCAL9554 instance connected to specified I2C pins with specified address
      *
